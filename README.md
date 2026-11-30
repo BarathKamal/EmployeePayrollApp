@@ -37,3 +37,8 @@ Configure logging levels, output destinations, and patterns separately for devel
 
 #### Use Case 4: Database Settings as Environment Variables
 Read the MySQL connection URL, username, and password from the `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Set these variables in the environment where the application runs before starting the app. Do not add database credentials to the properties files or commit them to Git.
+
+### Section 4: Data Validation and Exception Handling
+
+#### Use Case 1: Add Validation to Name Field
+Require a non-blank employee name and validate its pattern for both create and update requests. Names must start with a capital letter and contain at least three characters using letters and spaces.
