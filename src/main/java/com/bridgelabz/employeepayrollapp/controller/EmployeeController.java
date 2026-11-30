@@ -50,16 +50,13 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeDTOs); // 200 status code
     }
 
-    // GET: Retrieve employee by id
+    // Section 4 - UC3: Return employee details or a user-friendly not-found response.
     @GetMapping("/get/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable int id) {
         log.info("Received request to fetch employee with ID: " + id);
 
-        return employeeService.getEmployee(id)
-                .map(employee -> mapper.toEmployeeResponseDTO(employee))
-                .map(ResponseEntity::ok)
-                .orElseGet(() ->
-                        ResponseEntity.notFound().build());
+        Employee employee = employeeService.getEmployee(id);
+        return ResponseEntity.ok(mapper.toEmployeeResponseDTO(employee));
     }
 
     // POST: Create employee

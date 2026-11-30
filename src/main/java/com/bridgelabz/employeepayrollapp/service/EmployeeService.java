@@ -2,12 +2,12 @@
 package com.bridgelabz.employeepayrollapp.service;
 
 import com.bridgelabz.employeepayrollapp.entity.Employee;
+import com.bridgelabz.employeepayrollapp.exception.EmployeePayrollException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 // sec2 - uc2: introduce services layer
 // sec2 - uc3: ability for the services layer to store data
@@ -32,12 +32,13 @@ public class EmployeeService {
         return employee;
     }
 
-    // Get employee by ID
-    public Optional<Employee> getEmployee(int id) {
+    // Section 4 - UC3: Get an employee or throw a user-friendly not-found exception.
+    public Employee getEmployee(int id) {
         log.debug("Fetching employee with ID: " + id);
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
-                .findFirst();
+                .findFirst()
+                .orElseThrow(() -> new EmployeePayrollException("Employee not found with ID: " + id));
     }
 
     // Get all employees
@@ -46,13 +47,11 @@ public class EmployeeService {
         return new ArrayList<>(employees);
     }
 
-    // Update employee
+    // Section 4 - UC3: Use the not-found exception when the update ID does not exist.
     public Employee updateEmployee(int id, Employee employee) {
         log.info("Updating employee with ID: {}", id);
 
-        Employee existingEmployee = getEmployee(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Employee not found: " + id));
+        Employee existingEmployee = getEmployee(id);
 
         existingEmployee.setName(employee.getName());
         existingEmployee.setSalary(employee.getSalary());
@@ -60,13 +59,11 @@ public class EmployeeService {
         return existingEmployee;
     }
 
-    // Delete employee
+    // Section 4 - UC3: Use the not-found exception when the delete ID does not exist.
     public void deleteEmployee(int id) {
         log.info("Deleting employee with ID: {}", id);
 
-        Employee existingEmployee = getEmployee(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Employee not found: " + id));
+        Employee existingEmployee = getEmployee(id);
 
         employees.remove(existingEmployee);
     }

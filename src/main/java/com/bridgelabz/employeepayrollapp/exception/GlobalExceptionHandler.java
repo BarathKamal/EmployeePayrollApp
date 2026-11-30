@@ -35,4 +35,16 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(response);
     }
+
+    // Section 4 - UC3: Return a user-friendly response for unknown employee IDs.
+    @ExceptionHandler(EmployeePayrollException.class)
+    public ResponseEntity<Map<String, Object>> handleEmployeePayrollException(EmployeePayrollException exception) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("timestamp", Instant.now().toString());
+        response.put("status", HttpStatus.NOT_FOUND.value());
+        response.put("error", "Employee not found");
+        response.put("message", exception.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
 }
