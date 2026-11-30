@@ -42,3 +42,6 @@ Read the MySQL connection URL, username, and password from the `DB_URL`, `DB_USE
 
 #### Use Case 1: Add Validation to Name Field
 Require a non-blank employee name and validate its pattern for both create and update requests. Names must start with a capital letter and contain at least three characters using letters and spaces.
+
+#### Use Case 2: Provide User Friendly Error Response in Case Validation Fails
+Handle request validation failures through a global `@ControllerAdvice` handler and return HTTP 400 with field-level error messages.
