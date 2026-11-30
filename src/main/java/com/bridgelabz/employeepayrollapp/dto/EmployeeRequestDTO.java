@@ -1,6 +1,8 @@
 package com.bridgelabz.employeepayrollapp.dto;
 
 // sec2 - uc1: introduce dto and model
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,6 +12,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class EmployeeRequestDTO {
+    // Section 4 - UC1: Validate the employee name for create and update requests.
+    @NotBlank(message = "Name is required")
+    @Pattern(regexp = "^[A-Z][a-zA-Z ]{2,}$", message = "Name must start with a capital letter and contain at least 3 characters")
     private String name;
 
     private double salary;
