@@ -34,3 +34,6 @@ Integrate Lombok's @Slf4j annotation to enable logging within application classe
 
 #### Use Case 3: Configure Logging Profiles
 Configure logging levels, output destinations, and patterns separately for development, staging, and production environments.
+
+#### Use Case 4: Database Settings as Environment Variables
+Read the MySQL connection URL, username, and password from the `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Set these variables in the environment where the application runs before starting the app. Do not add database credentials to the properties files or commit them to Git.
