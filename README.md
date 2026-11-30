@@ -45,3 +45,6 @@ Require a non-blank employee name and validate its pattern for both create and u
 
 #### Use Case 2: Provide User Friendly Error Response in Case Validation Fails
 Handle request validation failures through a global `@ControllerAdvice` handler and return HTTP 400 with field-level error messages.
+
+#### Use Case 3: Throw User Friendly Errors if Employee ID Is Not Found
+Use a custom `EmployeePayrollException` and global exception handler to return HTTP 404 with a clear message when an employee ID is missing during read, update, or delete requests.
