@@ -1,11 +1,13 @@
 package com.bridgelabz.employeepayrollapp.dto;
 
-// sec2 - uc1: introduce dto and model
+/** Carries employee data returned by the API.
+ * Exposes employee name and salary without persistence details.
+ */
 
 import lombok.Getter;
 import lombok.Setter;
 
-// Employee response dto
+// Employee response DTO with Lombok-generated accessors.
 @Getter
 @Setter
 public class EmployeeResponseDTO {

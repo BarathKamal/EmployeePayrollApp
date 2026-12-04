@@ -17,20 +17,24 @@ import java.util.List;
 
 import static java.util.stream.Collectors.toList;
 
-// sec2 - uc1: introduce dto and model
-// sec2 - uc3: ability for the services layer to store data
+/** Handles HTTP requests for employee payroll records.
+ * Delegates employee storage and operations to the service layer.
+ */
 @RestController
 @RequestMapping("/employeepayrollservice")
 public class EmployeeController {
     public final EmployeeService employeeService;
     @Autowired
+    // Injects the DTO mapper used by controller endpoints.
     public EmployeeMapper mapper;
 
+    // Creates the controller with its service dependency.
     public EmployeeController(EmployeeService employeeService) {
         this.employeeService = employeeService;
     }
 
     // GET: Retrieve all employees
+    // Returns all employees or no content when none exist.
     @GetMapping("/")
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees() {
 
@@ -48,6 +52,7 @@ public class EmployeeController {
     }
 
     // GET: Retrieve employee by id
+    // Returns one employee by ID or a not-found response.
     @GetMapping("/get/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable int id) {
         return employeeService.getEmployee(id)
@@ -58,6 +63,7 @@ public class EmployeeController {
     }
 
     // POST: Create employee
+    // Creates an employee and returns the created representation.
     @PostMapping("/create")
     public ResponseEntity<EmployeeResponseDTO> createEmployee(
             @RequestBody @Valid EmployeeRequestDTO employeeRequestDTO) {
@@ -71,6 +77,7 @@ public class EmployeeController {
     }
 
     // PUT: Update employee
+    // Updates an existing employee and returns its new representation.
     @PutMapping("/update/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
             @PathVariable int id,
@@ -82,6 +89,7 @@ public class EmployeeController {
     }
 
     // DELETE: Delete employee
+    // Deletes an employee and returns no content on success.
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteEmployee(
             @PathVariable int id) {
