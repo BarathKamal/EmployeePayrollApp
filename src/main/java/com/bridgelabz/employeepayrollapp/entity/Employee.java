@@ -7,7 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-// sec2 - uc1: introduce dto and model
+/** Represents an employee and its payroll details.
+ * Maps employee records to the database employees table.
+ */
 
 // Section 4 - UC4: Persist employee records with JPA.
 @Entity

@@ -9,8 +9,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// sec2 - uc2: introduce services layer
-// sec2 - uc3: ability for the services layer to store data
+/** Stores employee records and provides payroll operations.
+ * Delegates persistence to the employee JPA repository.
+ */
 @Slf4j // sec3 - uc2: use lombok library for logging
 @Service
 public class EmployeeService {
@@ -21,7 +22,7 @@ public class EmployeeService {
         this.employeeRepository = employeeRepository;
     }
 
-    // Add employee
+    // Adds an employee through the repository.
     public Employee addEmployee(Employee employee) {
         log.info("Creating employee");
 
@@ -31,20 +32,20 @@ public class EmployeeService {
         return employee;
     }
 
-    // Section 4 - UC3: Get an employee or throw a user-friendly not-found exception.
+    // Returns an employee or throws a user-friendly not-found exception.
     public Employee getEmployee(int id) {
         log.debug("Fetching employee with ID: " + id);
         return employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeePayrollException("Employee not found with ID: " + id));
     }
 
-    // Get all employees
+    // Returns all employees persisted in the repository.
     public List<Employee> getAllEmployees() {
         log.info("Fetching all employees");
         return employeeRepository.findAll();
     }
 
-    // Section 4 - UC3: Use the not-found exception when the update ID does not exist.
+    // Updates an existing employee and saves the changed record.
     public Employee updateEmployee(int id, Employee employee) {
         log.info("Updating employee with ID: {}", id);
 
@@ -56,7 +57,7 @@ public class EmployeeService {
         return employeeRepository.save(existingEmployee);
     }
 
-    // Section 4 - UC3: Use the not-found exception when the delete ID does not exist.
+    // Deletes an existing employee from the repository.
     public void deleteEmployee(int id) {
         log.info("Deleting employee with ID: {}", id);
 
