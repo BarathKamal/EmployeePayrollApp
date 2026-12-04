@@ -8,8 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// sec2 - uc2: introduce services layer
-// sec2 - uc3: ability for the services layer to store data
+/** Stores employee records and provides payroll operations.
+ * Manages IDs and in-memory employee data for this use case.
+ */
 @Service
 public class EmployeeService {
 
@@ -19,26 +20,26 @@ public class EmployeeService {
     // Manual ID generation
     private int nextId = 1;
 
-    // Add employee
+    // Adds an employee and assigns its next ID.
     public Employee addEmployee(Employee employee) {
         employee.setId(nextId++);
         employees.add(employee);
         return employee;
     }
 
-    // Get employee by ID
+    // Looks up an employee by its ID.
     public Optional<Employee> getEmployee(int id) {
         return employees.stream()
                 .filter(employee -> employee.getId() == id)
                 .findFirst();
     }
 
-    // Get all employees
+    // Returns a copy of all stored employees.
     public List<Employee> getAllEmployees() {
         return new ArrayList<>(employees);
     }
 
-    // Update employee
+    // Updates the name and salary of an existing employee.
     public Employee updateEmployee(int id, Employee employee) {
 
         Employee existingEmployee = getEmployee(id)
@@ -51,7 +52,7 @@ public class EmployeeService {
         return existingEmployee;
     }
 
-    // Delete employee
+    // Deletes the employee with the requested ID.
     public void deleteEmployee(int id) {
 
         Employee existingEmployee = getEmployee(id)
