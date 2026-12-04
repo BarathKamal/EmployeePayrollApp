@@ -18,8 +18,9 @@ import java.util.List;
 
 import static java.util.stream.Collectors.toList;
 
-// sec2 - uc1: introduce dto and model
-// sec2 - uc3: ability for the services layer to store data
+/** Handles HTTP requests for employee payroll records.
+ * Delegates employee storage and operations to the service layer.
+ */
 @Slf4j // sec3 - uc2: use lombok library for logging
 @RestController
 @RequestMapping("/employeepayrollservice")
@@ -32,7 +33,7 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
-    // GET: Retrieve all employees
+    // Returns all employees or no content when none exist.
     @GetMapping("/")
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees() {
         log.info("Received request to fetch all employees");
@@ -59,7 +60,7 @@ public class EmployeeController {
         return ResponseEntity.ok(mapper.toEmployeeResponseDTO(employee));
     }
 
-    // POST: Create employee
+    // Creates an employee and returns the created representation.
     @PostMapping("/create")
     public ResponseEntity<EmployeeResponseDTO> createEmployee(
             @RequestBody @Valid EmployeeRequestDTO employeeRequestDTO) {
@@ -73,7 +74,7 @@ public class EmployeeController {
                 .body(employeeResponseDTO); // 201
     }
 
-    // PUT: Update employee
+    // Updates an existing employee and returns its new representation.
     @PutMapping("/update/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
             @PathVariable int id,
@@ -86,7 +87,7 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeResponseDTO); // 200
     }
 
-    // DELETE: Delete employee
+    // Deletes an employee and returns no content on success.
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteEmployee(
             @PathVariable int id) {

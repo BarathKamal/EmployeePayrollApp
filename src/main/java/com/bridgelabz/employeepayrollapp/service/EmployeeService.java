@@ -9,19 +9,20 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-// sec2 - uc2: introduce services layer
-// sec2 - uc3: ability for the services layer to store data
+/** Stores employee records and provides payroll operations.
+ * Manages IDs and in-memory employee data for this use case.
+ */
 @Slf4j // sec3 - uc2: use lombok library for logging
 @Service
 public class EmployeeService {
 
-    // In-memory storage
+    // Holds employee records in memory for this use case.
     private final List<Employee> employees = new ArrayList<>();
 
-    // Manual ID generation
+    // Tracks the next ID to assign to a new employee.
     private int nextId = 1;
 
-    // Add employee
+    // Adds an employee and assigns its next ID.
     public Employee addEmployee(Employee employee) {
         log.info("Creating employee");
 
@@ -41,7 +42,7 @@ public class EmployeeService {
                 .orElseThrow(() -> new EmployeePayrollException("Employee not found with ID: " + id));
     }
 
-    // Get all employees
+    // Returns a copy of all stored employees.
     public List<Employee> getAllEmployees() {
         log.info("Fetching all employees");
         return new ArrayList<>(employees);

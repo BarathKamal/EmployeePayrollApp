@@ -6,6 +6,7 @@ package com.bridgelabz.employeepayrollapp.exception;
  */
 public class EmployeePayrollException extends RuntimeException {
 
+    // Creates a not-found exception with a client-readable message.
     public EmployeePayrollException(String message) {
         super(message);
     }
