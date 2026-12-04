@@ -6,7 +6,9 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
-// Employee request dto
+/** Carries employee data submitted by API clients.
+ * Validates the employee name before create and update operations.
+ */
 
 // sec3 - uc1: use lombok library in dto
 @Getter
