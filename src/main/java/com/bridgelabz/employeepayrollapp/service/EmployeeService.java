@@ -9,8 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// sec2 - uc2: introduce services layer
-// sec2 - uc3: ability for the services layer to store data
+/** Stores employee records and provides payroll operations.
+ * Manages IDs and in-memory employee data for this use case.
+ */
 @Slf4j // sec3 - uc2: use lombok library for logging
 @Service
 public class EmployeeService {
@@ -21,7 +22,7 @@ public class EmployeeService {
     // Manual ID generation
     private int nextId = 1;
 
-    // Add employee
+    // Adds an employee and assigns its next ID.
     public Employee addEmployee(Employee employee) {
         log.info("Creating employee");
 
@@ -32,7 +33,7 @@ public class EmployeeService {
         return employee;
     }
 
-    // Get employee by ID
+    // Looks up an employee by its ID.
     public Optional<Employee> getEmployee(int id) {
         log.debug("Fetching employee with ID: " + id);
         return employees.stream()
@@ -40,13 +41,13 @@ public class EmployeeService {
                 .findFirst();
     }
 
-    // Get all employees
+    // Returns a copy of all stored employees.
     public List<Employee> getAllEmployees() {
         log.info("Fetching all employees");
         return new ArrayList<>(employees);
     }
 
-    // Update employee
+    // Updates the name and salary of an existing employee.
     public Employee updateEmployee(int id, Employee employee) {
         log.info("Updating employee with ID: {}", id);
 
@@ -60,7 +61,7 @@ public class EmployeeService {
         return existingEmployee;
     }
 
-    // Delete employee
+    // Deletes the employee with the requested ID.
     public void deleteEmployee(int id) {
         log.info("Deleting employee with ID: {}", id);
 
