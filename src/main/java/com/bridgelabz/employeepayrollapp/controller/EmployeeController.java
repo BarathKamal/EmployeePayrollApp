@@ -14,7 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// sec2 - uc1: introduce dto and model
+/** Handles HTTP requests for employee payroll records.
+ * Maps API payloads to and from the employee model.
+ */
 @RestController
 @RequestMapping("/employeepayrollservice")
 public class EmployeeController {
@@ -27,11 +29,13 @@ public class EmployeeController {
     // Manual ID generation
     private int nextId = 1;
 
+    // Creates the controller with its DTO mapper dependency.
     public EmployeeController(EmployeeMapper mapper) {
         this.mapper = mapper;
     }
 
     // GET: Retrieve all employees
+    // Returns all employees or no content when none exist.
     @GetMapping("/")
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees() {
 
@@ -47,6 +51,7 @@ public class EmployeeController {
     }
 
     // GET: Retrieve employee by ID
+    // Returns one employee by ID or a not-found response.
     @GetMapping("/get/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(
             @PathVariable int id) {
@@ -62,6 +67,7 @@ public class EmployeeController {
     }
 
     // POST: Create employee
+    // Creates an employee and returns the created representation.
     @PostMapping("/create")
     public ResponseEntity<EmployeeResponseDTO> createEmployee(
             @RequestBody @Valid EmployeeRequestDTO employeeRequestDTO) {
@@ -81,6 +87,7 @@ public class EmployeeController {
     }
 
     // PUT: Update employee
+    // Updates an existing employee and returns its new representation.
     @PutMapping("/update/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
             @PathVariable int id,
@@ -110,6 +117,7 @@ public class EmployeeController {
     }
 
     // DELETE: Delete employee
+    // Deletes an employee and returns no content on success.
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteEmployee(
             @PathVariable int id) {

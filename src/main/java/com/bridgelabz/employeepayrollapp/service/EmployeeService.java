@@ -7,8 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// sec2 - uc2: introduce services layer
-
+/** Provides the employee service layer for payroll operations.
+ * Business operations are added to this service in later use cases.
+ */
 @Service
 public class EmployeeService {
 
