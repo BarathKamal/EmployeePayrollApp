@@ -1,12 +1,27 @@
 package com.bridgelabz.employeepayrollapp.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 // sec2 - uc1: introduce dto and model
 
-// Employee entity
+// Section 4 - UC4: Persist employee records with JPA.
+@Entity
+@Table(name = "employees")
 public class Employee {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id; // for holding null
+
+    @Column(nullable = false)
     private String name;
+
+    @Column(nullable = false)
     private double salary;
 
     public Employee() {}

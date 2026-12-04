@@ -3,10 +3,10 @@ package com.bridgelabz.employeepayrollapp.service;
 
 import com.bridgelabz.employeepayrollapp.entity.Employee;
 import com.bridgelabz.employeepayrollapp.exception.EmployeePayrollException;
+import com.bridgelabz.employeepayrollapp.repository.EmployeeRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 // sec2 - uc2: introduce services layer
@@ -15,18 +15,17 @@ import java.util.List;
 @Service
 public class EmployeeService {
 
-    // In-memory storage
-    private final List<Employee> employees = new ArrayList<>();
+    private final EmployeeRepository employeeRepository;
 
-    // Manual ID generation
-    private int nextId = 1;
+    public EmployeeService(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
+    }
 
     // Add employee
     public Employee addEmployee(Employee employee) {
         log.info("Creating employee");
 
-        employee.setId(nextId++);
-        employees.add(employee);
+        employee = employeeRepository.save(employee);
 
         log.info("Employee created successfully with ID: " + employee.getId());
         return employee;
@@ -35,16 +34,14 @@ public class EmployeeService {
     // Section 4 - UC3: Get an employee or throw a user-friendly not-found exception.
     public Employee getEmployee(int id) {
         log.debug("Fetching employee with ID: " + id);
-        return employees.stream()
-                .filter(employee -> employee.getId() == id)
-                .findFirst()
+        return employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeePayrollException("Employee not found with ID: " + id));
     }
 
     // Get all employees
     public List<Employee> getAllEmployees() {
         log.info("Fetching all employees");
-        return new ArrayList<>(employees);
+        return employeeRepository.findAll();
     }
 
     // Section 4 - UC3: Use the not-found exception when the update ID does not exist.
@@ -56,7 +53,7 @@ public class EmployeeService {
         existingEmployee.setName(employee.getName());
         existingEmployee.setSalary(employee.getSalary());
 
-        return existingEmployee;
+        return employeeRepository.save(existingEmployee);
     }
 
     // Section 4 - UC3: Use the not-found exception when the delete ID does not exist.
@@ -65,6 +62,6 @@ public class EmployeeService {
 
         Employee existingEmployee = getEmployee(id);
 
-        employees.remove(existingEmployee);
+        employeeRepository.delete(existingEmployee);
     }
 }
